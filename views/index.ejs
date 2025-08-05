@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlogSphere</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>BlogSphere</h1>
+  </header>
+  <main>
+    <section class="create-post">
+      <form action="/create" method="POST" enctype="multipart/form-data">
+        <input type="text" name="title" placeholder="What's on your mind?" required>
+        <textarea name="body" placeholder="Write a caption..." required></textarea>
+        <input type="file" name="image" accept="image/*">
+        <button type="submit">Post</button>
+      </form>
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+    </section>
+    <section class="posts">
+      <% posts.forEach(post => { %>
+        <div class="post-card">
+          <div class="post-header">
+            <h2><%= post.title %></h2>
+          </div>
+          <% if (post.image) { %>
+            <img src="<%= post.image %>" alt="<%= post.title %>">
+          <% } %>
+          <div class="post-content">
+            <p><%= post.body %></p>
+          </div>
+          <div class="post-actions">
+            <a href="/edit/<%= post.id %>" class="edit-btn">Edit</a>
+            <form action="/delete/<%= post.id %>" method="POST">
+              <button type="submit" class="delete-btn">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }); %>
+    </section>
+  </main>
+</body>
+</html>
